@@ -351,8 +351,6 @@ const menuCategories = [...menuCategoryOrder.filter(c => menuRawCategories.inclu
             video.classList.contains('decorative-video')
           ) return;
 
-          const isCarousel = video.classList.contains('my-carousel-img');
-
           if (video.hasAttribute('controls')) {
             video.removeAttribute('controls');
           }
@@ -364,7 +362,7 @@ const menuCategories = [...menuCategoryOrder.filter(c => menuRawCategories.inclu
           video.defaultMuted = true;
           video.muted = true;
           video.loop = true;
-          video.autoplay = !prefersReducedMotion;
+          video.autoplay = !prefersReducedMotion && !video.hasAttribute('data-defer-video');
           video.classList.add('autoplay-video');
           video.setAttribute('tabindex', '0');
           video.setAttribute('role', 'button');
@@ -412,15 +410,23 @@ const menuCategories = [...menuCategoryOrder.filter(c => menuRawCategories.inclu
           });
 
           video.dataset.hasListener = 'true';
-          managedVideos.push(video);
+          if (!prefersReducedMotion || video.dataset.poster) managedVideos.push(video);
         });
 
-        if (!prefersReducedMotion && managedVideos.length) {
-          const playbackObserver = new IntersectionObserver((entries) => {
+        if (managedVideos.length) {
+          const playbackObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach((entry) => {
               const video = entry.target;
-              if (entry.isIntersecting) video.play().catch(() => {});
-              else video.pause();
+              if (!entry.isIntersecting) {
+                video.pause();
+                return;
+              }
+              if (video.dataset.poster) {
+                video.poster = video.dataset.poster;
+                delete video.dataset.poster;
+              }
+              if (prefersReducedMotion) observer.unobserve(video);
+              else video.play().catch(() => {});
             });
           }, { rootMargin: '120px 0px', threshold: 0.05 });
 

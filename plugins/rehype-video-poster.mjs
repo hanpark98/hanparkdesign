@@ -29,7 +29,14 @@ export default function rehypeVideoPoster({ overwrite = true, log = true } = {})
         node.properties.poster = autoPoster
         if (log) console.log(`[rehype-video-poster] ${src} -> ${autoPoster}`)
       }
-      if (!('preload' in node.properties)) node.properties.preload = 'metadata'
+      const deferVideo = 'dataDeferVideo' in node.properties
+      if (deferVideo) {
+        node.properties.dataPoster = node.properties.poster
+        delete node.properties.poster
+        node.properties.preload = 'none'
+      } else if (!('preload' in node.properties)) {
+        node.properties.preload = 'metadata'
+      }
       if (!('controls' in node.properties)) node.properties.controls = true
       if (!('playsinline' in node.properties)) node.properties.playsinline = true
     })
