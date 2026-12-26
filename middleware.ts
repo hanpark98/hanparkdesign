@@ -1,3 +1,5 @@
+import publishedSlugs from './.astro/project-slugs.cjs';
+
 const campaigns = {
   upwork: { source: 'upwork' },
   linkedin: { source: 'linkedin' },
@@ -11,17 +13,7 @@ const campaigns = {
   hanswitch: { source: 'hanswitch' },
 } as const;
 
-const projectSlugs = new Set([
-  'bazzaalbox',
-  'vt-cosmetics',
-  'relics',
-  'oliveyoung',
-  'kijibae',
-  'mediheal',
-  'social-media',
-  'muguhada',
-  'valley',
-]);
+const projectSlugs = new Set<string>(publishedSlugs);
 
 const legacyProjectSlugs: Record<string, string> = {
   '260214 bazzaalbox': 'bazzaalbox',
@@ -59,7 +51,7 @@ export default function middleware(request: Request) {
   if (
     (segments.length !== 2 && segments.length !== 3)
     || segments[0] !== 'go'
-    || !campaign
+    || !Object.prototype.hasOwnProperty.call(campaigns, source)
   ) {
     return new Response('Not Found', {
       status: 404,
@@ -74,7 +66,7 @@ export default function middleware(request: Request) {
     ? requestedProjectSlug
     : legacyProjectSlugs[requestedProjectSlug];
 
-  if (segments.length === 3 && !projectSlug) {
+  if (segments.length === 3 && !projectSlugs.has(projectSlug)) {
     return new Response('Not Found', {
       status: 404,
       headers: {
