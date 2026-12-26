@@ -4,7 +4,7 @@ slug: zara-larsson
 format: wide
 description: "Localized Visuals for Korea"
 image: "/images/posts/261114 Zara Larsson/zara-thumb.webp"
-category: ["Events", "Print"]
+category: ["Events"]
 date: "2026-10-05"
 role:
   team:
@@ -15,13 +15,27 @@ role:
       part: "Project Manager"
   scope:
     - "Art Direction & Visual Design"
-    - "On-site Operation"
+    - "On-site Activation"
 intro: |
   ### Project Background
   To celebrate Zara Larsson’s first solo concert in Korea, our team proposed localized visuals to Live Nation Korea and organized a fan event (Self-Initiated, Non-Commercial). The visual identity of the *Midnight Sun Tour* was reimagined for Korean audiences and brought to life through merchandise and on-site installations. Custom lettering stickers and postcards were distributed at the venue, while a large-scale poster wall became a popular photo spot, drawing lines of fans. *Zara Larsson’s team and Sony Music Korea also requested copies of the merchandise.*
 
   ### Visual Direction
   The album’s key motifs of Swedish summer nights and nature were reinterpreted through plants native to the Korean Peninsula, creating a visual connection between Swedish and Korean identities. The lingering melody of “Midnight Sun” is expressed through a flowing curve extending from the Korean lettering, while the two “S”s in ZARA LARSSON are mirrored to form a heart-shaped symbol. Together, these elements symbolize the hope for an enduring connection between Zara and her Korean fans.
+campaignResults:
+  - heading: "SOCIAL MEDIA PERFORMANCE"
+    period: "9.28~10.9"
+    items:
+      - "59.7K Instagram Views"
+      - "2.8K Profile Visits"
+      - "4 → 190 Instagram Followers"
+      - "127 UGC Posts (118 Stories · 9 Feed Posts)"
+  - heading: "PHYSICAL DISTRIBUTION"
+    items:
+      - "Korean Sticker 1000ea"
+      - "English Sticker 1000ea"
+      - "Postcards 1000ea"
+      - "All Units Claimed"
 ---
 
 <section class="muguhada-project-card muguhada-package-section valley-blue-section" aria-labelledby="zara-localized-visuals-title">

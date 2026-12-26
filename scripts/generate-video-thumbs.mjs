@@ -4,6 +4,7 @@ import path from 'path'
 import fs from 'fs/promises'
 import ffmpeg from 'fluent-ffmpeg'
 import ffmpegPath from 'ffmpeg-static'
+import { findWebpPoster } from '../plugins/rehype-video-poster.mjs'
 
 ffmpeg.setFfmpegPath(ffmpegPath)
 
@@ -21,6 +22,7 @@ for (const base of roots) {
     const files = await fg('**/*.{mp4,mov,MOV}', { cwd: base })
     await Promise.all(files.map(async rel => {
       const abs = path.join(base, rel)
+      if (findWebpPoster(abs)) return
       const posterPath = abs.replace(/\.(mp4|mov)$/i, '.poster.jpg')
       try {
         await fs.stat(posterPath) // 있으면 스킵

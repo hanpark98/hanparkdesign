@@ -4,7 +4,7 @@ slug: muguhada
 format: wide
 description: "Branding & Packaging"
 image: "/images/posts/260816 muguhada/thumb-color.webp"
-category: ["Branding", "Print"]
+category: ["Branding", "Packaging"]
 date: "2026-08-16"
 intro: |
   ### Design Background

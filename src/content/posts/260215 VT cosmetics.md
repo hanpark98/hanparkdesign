@@ -4,7 +4,7 @@ slug: vt-cosmetics
 format: wide
 description: "Event Design & Packaging"
 image: "/images/posts/260215 VT cosmetics/thumb2.webp"
-category: ["Branding", "Events"]
+category: ["Events", "Packaging"]
 date: "2025-04-06"
 intro: |
   ### Event Background

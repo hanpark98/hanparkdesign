@@ -1,31 +1,37 @@
 ---
-const { role, revealClass = 'fade-section' } = Astro.props;
+const { role, title = 'Team & Scope', titleId = 'team-scope-title', revealClass = 'fade-section' } = Astro.props;
 ---
 
-<div class={`muguhada-project-card mb-4 ${revealClass}`}>
+<section class={`muguhada-project-card mb-4 ${revealClass}`} aria-labelledby={titleId}>
   <div class="muguhada-project-divider">
-    <h2>Team & Scope</h2>
+    <h2 id={titleId}>{title}</h2>
   </div>
   <div class="role-grid">
-    <div class="role-col">
-      <div class="role-col-heading">
-        Team{role.agency && <> · {role.agency}</>}
-      </div>
-      <ul class="role-list">
-        {role.team.map(person => (
-          <li class:list={{ 'is-me': person.mine }}>
-            <span class="credit-role">{person.part}</span>
-            <span class="credit-name">{person.name}</span>
-            {person.suffix && <span class="credit-suffix">({person.suffix})</span>}
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div class="role-col">
-      <div class="role-col-heading">My Scope</div>
-      <ul class="role-list role-list-plain">
-        {role.scope.map(item => <li>{item}</li>)}
-      </ul>
-    </div>
+    <slot>
+      {role && (
+        <>
+          <div class="role-col">
+            <div class="role-col-heading">
+              Team{role.agency && <> · {role.agency}</>}
+            </div>
+            <ul class="role-list">
+              {role.team.map(person => (
+                <li class:list={{ 'is-me': person.mine }}>
+                  <span class="credit-role">{person.part}</span>
+                  <span class="credit-name">{person.name}</span>
+                  {person.suffix && <span class="credit-suffix">({person.suffix})</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="role-col">
+            <div class="role-col-heading">My Scope</div>
+            <ul class="role-list role-list-plain">
+              {role.scope.map(item => <li>{item}</li>)}
+            </ul>
+          </div>
+        </>
+      )}
+    </slot>
   </div>
-</div>
+</section>

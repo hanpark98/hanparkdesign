@@ -2,18 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import { personId, siteData } from '../data/site';
 
+const profileImages = '/images/profile';
+
 const experience = [
   // MUGUHADA 관련 정보 일시적으로 숨김 처리 — 나중에 다시 켤 수 있게 남겨둠
   // { year: '2027', org: 'MUGUHADA', role: 'Head of Design / Co-Founder', url: 'https://www.muguhada.com' },
-  { year: '2026', org: 'Self-Employed', role: 'Independent Graphic Designer' },
-  { year: '2023–2025', org: 'Kijibae', orgSuffix: 'DIY Nails', role: 'Graphic Designer', url: 'https://www.shopkijibae.com' },
-  { year: '2023–2025', org: 'BAZZAAL', orgSuffix: 'Marketing Agency', role: 'Graphic Designer', url: 'https://www.bazzaal.com/' },
-  { year: '2022', org: 'Daeki & Jun', orgSuffix: 'Design Studio', role: 'Assistant Designer' },
-  { year: '2020–2022', org: 'Content Creator', role: '' },
-  { year: '2018–2020', org: 'ROKA 1st Artillery Brigade', role: 'Assistant Publicist' },
-  { year: '2018', org: 'YBM', role: 'Videographer', url: 'https://www.ybmedu.com/e4u' },
-  { year: '2018', org: 'UNIVTOMORROW', role: 'Content Creator', url: 'https://www.univ20.com/' },
-  { year: '2017', org: 'RocketView', role: 'Marketing Strategy and Design' },
+  { year: '2026', org: 'Freelance', role: 'Graphic Designer', thumb: `${profileImages}/han-park.webp` },
+  { year: '2023–2025', org: 'Kijibae', orgSuffix: 'DIY Nails', role: 'Graphic Designer', url: 'https://www.shopkijibae.com', thumb: `${profileImages}/kijibae.webp` },
+  { year: '2023–2025', org: 'BAZZAAL', orgSuffix: 'Marketing Agency', role: 'Graphic Designer', url: 'https://www.bazzaal.com/', thumb: `${profileImages}/bazzaal.webp` },
+  { year: '2022', org: 'Daeki & Jun', orgSuffix: 'Design Studio', role: 'Assistant Designer', thumb: `${profileImages}/daeki-and-jun.webp` },
+  { year: '2020–2022', org: 'Content Creator', role: '', url: 'https://www.tiktok.com/@tomafur', thumb: `${profileImages}/content-creator.webp` },
+  { year: '2018–2020', org: 'ROKA 1st Artillery Brigade', role: 'Assistant Publicist', thumb: `${profileImages}/roka-first-artillery.webp` },
+  { year: '2018', org: 'YBM', role: 'Videographer', url: 'https://www.ybmedu.com/e4u', thumb: `${profileImages}/ybm.webp` },
+  { year: '2018', org: 'UNIVTOMORROW', role: 'Content Creator', url: 'https://www.univ20.com/', thumb: `${profileImages}/univtomorrow.webp` },
+  { year: '2017', org: 'RocketView', role: 'Marketing Strategy and Design', thumb: `${profileImages}/rocketview.webp` },
 ];
 
 const education = [
@@ -28,23 +30,28 @@ const education = [
       '2014–2017 · Member of Visual Design Academia "Inacoms"',
     ],
     url: 'https://en.seoultech.ac.kr/',
+    thumb: `${profileImages}/seoultech.webp`,
   },
-  { org: 'Cathays Highschool', role: 'Wales, United Kingdom', url: 'https://www.cathayshigh.co.uk/' },
-  { org: 'Pinawa Elementary School', role: 'Manitoba, Canada' },
+  { org: 'Cathays Highschool', role: 'Wales, United Kingdom', url: 'https://www.cathayshigh.co.uk/', thumb: `${profileImages}/cathays-high-school.webp` },
+  { org: 'Pinawa Elementary School', role: 'Manitoba, Canada', thumb: `${profileImages}/whiteshell-school-district.webp` },
 ];
 
 const awards = [
-  { year: '2024', org: 'Graphis International Awards', role: 'Gold / Silver', url: 'https://graphis.com/competition/design-awards-2024/winners' },
+  { year: '2024', org: 'Graphis International Awards', role: 'Gold / Silver', url: 'https://graphis.com/competition/design-awards-2024/archived', thumb: `${profileImages}/graphis.webp` },
   {
     year: '2023',
     org: 'Red Dot Design Awards',
     role: 'Winner — Brand & Communication',
     featured: true,
     url: 'https://www.red-dot.org/project/2022-gangwon-design-festa-gdf-66101',
+    featureUrl: 'https://www.bzeronews.com/news/articleView.html?idxno=634196',
+    thumb: `${profileImages}/red-dot.webp`,
+    image: `${profileImages}/gdf1.jpg`,
+    imageAlt: 'KBS Gangwon news coverage of the Gangwon Design Festa opening ceremony',
   },
-  { year: '2023', org: 'The Society of Typographic Arts', role: 'STA 100', url: 'https://typographicarts.org/' },
-  { year: '2015', org: 'The Korean Society of Media & Arts', role: 'Honorable Mention', url: 'https://kos-ma.org/' },
-  { year: '2014', org: 'Seoul National Univ. of Sci & Tech', role: '2nd Prize — Character Design', url: 'https://www.seoultech.ac.kr/service/board/rec/?do=commonview&searchtext=%EC%BA%90%EB%A6%AD%ED%84%B0&searchtype=1&nowpage=2&bnum=6302&bidx=183625&qidx=6302&cate=10&allboard=false&nowpage=2' },
+  { year: '2023', org: 'The Society of Typographic Arts', role: 'STA 100', url: 'https://typographicarts.org/', thumb: `${profileImages}/sta-100.webp` },
+  { year: '2015', org: 'The Korean Society of Media & Arts', role: 'Honorable Mention', url: 'https://kos-ma.org/', thumb: `${profileImages}/kosma.webp` },
+  { year: '2014', org: 'Seoul National Univ. of Sci & Tech', role: '2nd Prize — Character Design', url: 'https://www.seoultech.ac.kr/service/board/rec/?do=commonview&searchtext=%EC%BA%90%EB%A6%AD%ED%84%B0&searchtype=1&nowpage=2&bnum=6302&bidx=183625&qidx=6302&cate=10&allboard=false&nowpage=2', thumb: `${profileImages}/seoultech.webp` },
 ];
 
 // 같은 연도가 연속으로 이어지면 하나의 연도 그룹으로 묶기
@@ -124,46 +131,15 @@ const awardGroups = groupByYear(awards);
     <div class="max-w-xl mx-auto mb-4 cv-section fade-section">
       <div class="cv-heading">Contact</div>
       <div class="contact-list">
-        <a href={siteData.linkedin} target="_blank" rel="noopener noreferrer" class="contact-row" data-analytics-contact="linkedin">
-          <span class="contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.3" cy="8.3" r="0.7" fill="currentColor" stroke="none"/><path d="M8.3 10.8V17"/><path d="M12.5 17v-3.8"/><path d="M12.5 13.2c0-1.3 1-2.2 2.2-2.2s2.3.9 2.3 2.2V17"/></svg>
-          </span>
+        <a href={siteData.linkedin} target="_blank" rel="noopener noreferrer" class="contact-row" data-analytics-contact="linkedin" aria-label="Han Park on LinkedIn">
+          <img class="contact-icon" src={`${profileImages}/linkedin.webp`} width="36" height="36" alt="" />
           <span class="contact-text">hanparkdesign</span>
           <svg class="cv-external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
         </a>
         <a href={`mailto:${siteData.email}`} class="contact-row ph-no-capture ph-mask" id="email-contact" data-email={siteData.email} data-analytics-contact="email">
-          <span class="contact-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-          </span>
+          <img class="contact-icon" src={`${profileImages}/email.webp`} width="36" height="36" alt="" />
           <span class="contact-text" id="email-contact-text">{siteData.email}</span>
         </a>
-      </div>
-    </div>
-
-    <!-- Skills & Tools -->
-    <div class="max-w-xl mx-auto mb-4 cv-section fade-section">
-      <div class="cv-heading">Skills & Tools</div>
-      <div class="skills-list">
-        <div class="skills-row">
-          <div class="skills-category">Visual & Print</div>
-          <div class="skills-tools">Adobe Photoshop, Illustrator, InDesign</div>
-        </div>
-        <div class="skills-row">
-          <div class="skills-category">Motion & Video</div>
-          <div class="skills-tools">Adobe After Effects, Premiere Pro</div>
-        </div>
-        <div class="skills-row">
-          <div class="skills-category">Collaboration</div>
-          <div class="skills-tools">Figma, Canva</div>
-        </div>
-        <div class="skills-row">
-          <div class="skills-category">E-commerce & Performance Marketing</div>
-          <div class="skills-tools">Shopify, Amazon, TikTok Shop, Meta Ads, Mailchimp</div>
-        </div>
-        <div class="skills-row">
-          <div class="skills-category">Web</div>
-          <div class="skills-tools">Visual Studio Code, AI Assistants</div>
-        </div>
       </div>
     </div>
 
@@ -254,11 +230,17 @@ const awardGroups = groupByYear(awards);
                   {item.featured && (
                     <div class="cv-feature">
                       {item.description && <p class="cv-feature-desc">{item.description}</p>}
-                      <div class="cv-feature-image">
+                      <a
+                        class="cv-feature-image"
+                        href={item.featureUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Read the news article about ${item.org}`}
+                      >
                         {item.image
-                          ? <img src={item.image} alt="" />
+                          ? <img src={item.image} alt={item.imageAlt ?? ''} loading="lazy" decoding="async" />
                           : <svg class="cv-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="1.6"/><path d="M22 16l-6-6-10 10"/></svg>}
-                      </div>
+                      </a>
                     </div>
                   )}
                 </div>
@@ -266,6 +248,59 @@ const awardGroups = groupByYear(awards);
             </div>
           </div>
         ))}
+      </div>
+    </div>
+
+    <!-- Skills & Tools -->
+    <div class="max-w-xl mx-auto mb-4 cv-section fade-section">
+      <div class="cv-heading">Skills & Tools</div>
+      <div class="skills-list">
+        <div class="skills-row">
+          <div class="skills-category">Visual & Packaging</div>
+          <div class="skills-tools">Adobe Photoshop, Illustrator, InDesign</div>
+        </div>
+        <div class="skills-row">
+          <div class="skills-category">Motion & Video</div>
+          <div class="skills-tools">Adobe After Effects, Premiere Pro</div>
+        </div>
+        <div class="skills-row">
+          <div class="skills-category">Collaboration</div>
+          <div class="skills-tools">Figma, Canva</div>
+        </div>
+        <div class="skills-row">
+          <div class="skills-category">E-commerce & Performance Marketing</div>
+          <div class="skills-tools">Shopify, Amazon, TikTok Shop, Meta Ads, Mailchimp</div>
+        </div>
+        <div class="skills-row">
+          <div class="skills-category">Web</div>
+          <div class="skills-tools">Visual Studio Code, AI Assistants</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="max-w-xl mx-auto mb-4 cv-section fade-section">
+      <div class="cv-heading">Languages</div>
+      <div class="lang-list">
+        <div class="lang-row">
+          <div class="lang-name">English</div>
+          <div class="lang-detail">
+            <div class="lang-level">Professional Working Proficiency</div>
+            <div class="lang-level">
+              · OPIc Advanced Low{' '}
+              <time datetime="2026-10" class="whitespace-nowrap text-[0.8rem]">(2026.10)</time>
+            </div>
+            {/* 취득일(Jan 2022), 어학 점수 모두 일시적으로 화면엔 숨김 — 나중에 다시 켤 수 있게 여기 남겨둠
+            <div class="lang-score">TOEIC 955 · OPIc IH</div>
+            */}
+          </div>
+        </div>
+        <div class="lang-row">
+          <div class="lang-name">Korean</div>
+          <div class="lang-detail">
+            <div class="lang-level">Native</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -321,28 +356,6 @@ const awardGroups = groupByYear(awards);
             </div>
           </div>
         ))}
-      </div>
-    </div>
-
-    <!-- Languages -->
-    <div class="max-w-xl mx-auto mb-4 cv-section fade-section">
-      <div class="cv-heading">Languages</div>
-      <div class="lang-list">
-        <div class="lang-row">
-          <div class="lang-name">English</div>
-          <div class="lang-detail">
-            <div class="lang-level">Professional Working Proficiency</div>
-            {/* 취득일(Jan 2022), 어학 점수 모두 일시적으로 화면엔 숨김 — 나중에 다시 켤 수 있게 여기 남겨둠
-            <div class="lang-score">TOEIC 955 · OPIc IH</div>
-            */}
-          </div>
-        </div>
-        <div class="lang-row">
-          <div class="lang-name">Korean</div>
-          <div class="lang-detail">
-            <div class="lang-level">Native</div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -866,15 +879,8 @@ const awardGroups = groupByYear(awards);
       width: 36px;
       height: 36px;
       border-radius: var(--radius-control);
-      background: #e6e4de;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #6b6b6b;
-    }
-    .contact-icon svg {
-      width: 21px;
-      height: 21px;
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      object-fit: contain;
     }
 
     .contact-text {

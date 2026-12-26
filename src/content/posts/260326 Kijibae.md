@@ -4,7 +4,7 @@ slug: kijibae
 format: wide
 description: "Performance Creative & Branding"
 image: "/images/posts/260326 Kijibae/thumb3.webp"
-category: ["Branding", "Marketing"]
+category: ["Branding", "Marketing", "Packaging", "Motion"]
 date: "2024-07-07"
 bodySectionTitle: "Brand Identity & Packaging"
 bodyAfterBestCampaign: true

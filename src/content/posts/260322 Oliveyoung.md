@@ -2,9 +2,9 @@
 title: "Olive Young"
 slug: oliveyoung
 format: wide
-description: "Print & Influencer Marketing"
+description: "Winter Sale Influencer Campaign"
 image: "/images/posts/260322 Oliveyoung/oliveyoung_thumb.webp"
-category: ["Marketing", "Print"]
+category: ["Marketing"]
 date: "2025-11-30"
 intro: |
   ### Campaign Background

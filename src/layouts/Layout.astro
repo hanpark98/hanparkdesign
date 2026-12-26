@@ -31,7 +31,7 @@ const showFooter = Astro.url.pathname !== '/';
 // 햄버거 메뉴의 프로젝트 카테고리 목록 — posts.astro와 동일한 정렬 기준
 const postFiles = Object.entries(import.meta.glob('../content/posts/*.md', { eager: true }));
 const menuPosts = postFiles.map(([, f]) => f.frontmatter);
-const menuCategoryOrder = ['Marketing', 'Branding', 'Print', 'Events', 'Motion'];
+const menuCategoryOrder = ['Marketing', 'Branding', 'Packaging', 'Events', 'Motion'];
 const menuRawCategories = [...new Set(menuPosts.flatMap(p => Array.isArray(p.category) ? p.category : (p.category ? [p.category] : [])))];
 const menuCategories = [...menuCategoryOrder.filter(c => menuRawCategories.includes(c)), ...menuRawCategories.filter(c => !menuCategoryOrder.includes(c))];
 ---

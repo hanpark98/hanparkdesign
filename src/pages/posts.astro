@@ -16,7 +16,7 @@ const allPosts = getValidatedProjects(Object.fromEntries(postFiles)).map(({ slug
 // Highlights 고정 순서. 새 포스트는 lead와 tail 사이에 날짜순으로 자동 배치된다.
 const highlightLeadSlugs = [
   'zara-larsson',
-  'valley',
+  'bazzaalbox',
   'mediheal',
   'kijibae',
   'relics',
@@ -25,7 +25,7 @@ const highlightTailSlugs = [
   'oliveyoung',
   'vt-cosmetics',
   'muguhada',
-  'bazzaalbox',
+  'valley',
   'social-media',
 ];
 
@@ -106,18 +106,23 @@ const posts = [...chronologicalPosts].sort((a, b) =>
     </div>
   </div>
 
-  <!-- JS : 기본 Highlights / 전체 날짜순 / 카테고리 날짜순 전환 -->
+  <!-- JS : 기본 Highlights / 전체 날짜순 / 카테고리 필터 전환 -->
 <script>
   const cards = document.querySelectorAll('.post-card');
   const projectCards = Array.from(document.querySelectorAll('.post-card[data-category]'));
   const postsWrapper = document.getElementById('posts-wrapper');
+  const categoryPlacements = new Map([
+    ['Marketing', { slug: 'bazzaalbox', index: 0 }],
+    ['Packaging', { slug: 'vt-cosmetics', index: 1 }],
+    ['Events', { slug: 'vt-cosmetics', index: 0 }],
+  ]);
 
   const dateValue = (card) => Date.parse(card.dataset.date || '') || 0;
   const highlightValue = (card) => Number(card.dataset.highlightOrder);
 
-  function reorderProjects(compare) {
+  function reorderProjects(orderedCards) {
     if (!postsWrapper) return;
-    [...projectCards].sort(compare).forEach(card => postsWrapper.appendChild(card));
+    orderedCards.forEach(card => postsWrapper.appendChild(card));
   }
 
   function showHighlights() {
@@ -125,27 +130,40 @@ const posts = [...chronologicalPosts].sort((a, b) =>
       const isHighlight = card.dataset.highlightOrder !== undefined;
       card.style.display = isHighlight ? 'block' : 'none';
     });
-    reorderProjects((a, b) => highlightValue(a) - highlightValue(b));
+    reorderProjects([...projectCards].sort((a, b) => highlightValue(a) - highlightValue(b)));
   }
 
-  function showChronological(category) {
-    projectCards.forEach(card => {
+  function showProjectList(category) {
+    const visibleCards = projectCards.filter(card => {
       const isMatch = !category || card.dataset.category.split(',').includes(category);
       card.style.display = isMatch ? 'block' : 'none';
+      return isMatch;
     });
-    reorderProjects((a, b) => dateValue(b) - dateValue(a));
+    visibleCards.sort((a, b) => dateValue(b) - dateValue(a));
+
+    const placement = categoryPlacements.get(category);
+    if (placement) {
+      const index = visibleCards.findIndex(card => card.dataset.slug === placement.slug);
+      if (index >= 0) {
+        const [card] = visibleCards.splice(index, 1);
+        visibleCards.splice(placement.index, 0, card);
+      }
+    }
+
+    reorderProjects(visibleCards);
   }
 
   const params = new URLSearchParams(location.search);
-  const category = params.get('cat');
+  const requestedCategory = params.get('cat');
+  const category = requestedCategory === 'Print' ? 'Packaging' : requestedCategory;
   const view = params.get('view');
 
   if (category === 'all') {
-    showChronological();
+    showProjectList();
   } else if (category) {
-    showChronological(category);
+    showProjectList(category);
   } else if (view === 'all') {
-    showChronological();
+    showProjectList();
   } else {
     showHighlights();
   }

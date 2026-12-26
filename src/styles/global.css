@@ -658,6 +658,112 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   width: 100% !important;
 }
 
+.post-content > .bazzaal-box-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--layout-media-gap);
+  padding: var(--layout-card-padding);
+  margin-bottom: var(--layout-section-gap) !important;
+}
+
+.post-content > .bazzaal-box-section:last-child {
+  margin: 0 !important;
+}
+
+.bazzaal-box-pair {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--layout-media-gap);
+}
+
+.bazzaal-box-pair > * {
+  flex: var(--box-ratio, 1) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.bazzaal-box-pair > .img-col {
+  aspect-ratio: var(--box-ratio);
+}
+
+.bazzaal-box-pair video.my-carousel-img {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .bazzaal-box-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bazzaal-box-pair > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .bazzaal-box-pair > :nth-child(n + 2) {
+    aspect-ratio: 1;
+  }
+
+  .bazzaal-box-pair > img:nth-child(n + 2) {
+    object-fit: cover;
+  }
+
+  .bazzaal-box-pair .video-sound-status {
+    right: 3px;
+    bottom: 4px;
+    max-width: calc(100% - 6px);
+    min-height: 22px;
+    padding: 2px 4px;
+    font-size: clamp(0.5625rem, 2.5vw, 0.625rem);
+    white-space: nowrap;
+  }
+
+  .bazzaal-box-pair .video-sound-status::before {
+    width: 4px;
+    height: 4px;
+    margin-right: 3px;
+  }
+}
+
+.bazzaal-box-frames {
+  --box-frame-duration: 1.5s;
+  display: grid;
+  align-items: center;
+}
+
+.bazzaal-box-frames > img {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.bazzaal-box-frames > img:not(:first-child) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bazzaal-box-frames > img:not(:first-child) {
+    animation: bazzaal-box-frame calc(3 * var(--box-frame-duration)) step-end infinite;
+  }
+
+  .bazzaal-box-frames > img:nth-child(2) {
+    animation-delay: calc(-2 * var(--box-frame-duration));
+  }
+
+  .bazzaal-box-frames > img:nth-child(3) {
+    animation-delay: calc(-1 * var(--box-frame-duration));
+  }
+}
+
+@keyframes bazzaal-box-frame {
+  from {
+    opacity: 1;
+  }
+
+  33.333333%, to {
+    opacity: 0;
+  }
+}
+
 /* Muguhada brand identity case study */
 .post-content:has(> .muguhada-project-card) {
   overflow: visible;
@@ -1082,7 +1188,8 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   background: transparent;
 }
 
-.muguhada-project-divider h2 {
+.muguhada-project-divider h2,
+.bazzaal-box-section > h2 {
   margin: 0 !important;
   color: #111 !important;
   font-family: inherit !important;

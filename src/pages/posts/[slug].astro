@@ -25,6 +25,7 @@ const { sourceSlug } = Astro.props;
 const { default: Content, frontmatter } = await import(`../../content/posts/${sourceSlug}.md`);
 const isWide = frontmatter.format === 'wide';
 const introHtml = frontmatter.intro ? await marked.parse(frontmatter.intro) : null;
+const campaignResults = frontmatter.campaignResults ?? [];
 const projectRecommendations = getBalancedProjectRecommendations(projects).get(frontmatter.slug) || {
   related: null,
   discovery: null,
@@ -266,12 +267,10 @@ const projectSchema = {
         <article class="prose prose-lg w-full max-w-[1100px] mx-auto">
           <!-- 처음 두 섹션(헤더/본문)은 스크롤을 기다리지 않고, 로딩되듯 페이지 진입 시 바로 fade in -->
           <div class="bg-white mb-4 card-shell section-card load-fade">
-            <div class="project-header-meta flex flex-wrap items-center text-gray-400 text-[0.96rem] gap-y-1">
-              <div class="flex items-center">
-                <span>{frontmatter.date && formatUsDate(frontmatter.date)}</span>
-                <span class="mx-3 hidden sm:inline">&middot;</span>
-              </div>
-              <span class="whitespace-normal">{Array.isArray(frontmatter.category) ? frontmatter.category.join(' · ') : frontmatter.category}</span>
+            <div class="project-header-meta text-gray-400 text-[0.96rem]">
+              {frontmatter.date && <time datetime={frontmatter.date} class="whitespace-nowrap">{formatUsDate(frontmatter.date)}</time>}
+              {frontmatter.date && frontmatter.category && <span class="sm:mx-2" aria-hidden="true">&nbsp;&middot;&nbsp;</span>}
+              <span>{Array.isArray(frontmatter.category) ? frontmatter.category.join(' · ') : frontmatter.category}</span>
             </div>
             <h1 class="project-header-title text-3xl! sm:text-4xl! font-bold">{frontmatter.title}</h1>
             {frontmatter.description && <p class="project-header-description text-gray-600 text-xl">{frontmatter.description}</p>}
@@ -933,6 +932,22 @@ const projectSchema = {
             </div>
           )}
 
+          {campaignResults.length > 0 && (
+            <ProjectRoleCard title="Campaign Results" titleId="campaign-results-grid-title">
+              {campaignResults.map(({ heading, period, items }) => (
+                <div class="role-col">
+                  <div class="role-col-heading">
+                    <span>{heading}</span>
+                    {period && <span class="shrink-0 whitespace-nowrap text-sm font-normal text-gray-600">({period})</span>}
+                  </div>
+                  <ul class="role-list role-list-plain">
+                    {items.map(item => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </ProjectRoleCard>
+          )}
+
           {frontmatter.role && (
             <ProjectRoleCard role={frontmatter.role} />
           )}
@@ -1018,7 +1033,7 @@ const projectSchema = {
       line-height: 1.4 !important;
     }
     /* 이미 독립 카드들로 구성된 마크다운 본문은 바깥 래퍼를 한 겹 더 보이지 않게 한다. */
-    .content-card:has(> .post-content > .muguhada-project-card) {
+    .content-card:has(> .post-content > :is(.muguhada-project-card, .bazzaal-box-section)) {
       overflow: visible;
       padding: 0;
       background: transparent !important;
