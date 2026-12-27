@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>KIJIBAE NYFW project description</title>
+    <style>
+      body {
+        margin: 0;
+        color: #374151;
+        font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI Symbol', 'Arial', sans-serif;
+        font-size: 1.15rem;
+        line-height: 1.6;
+        letter-spacing: -0.01em;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <p>KIJIBAE made its New York Fashion Week debut at Kim Shui’s Spring/Summer 2026 runway show. Several of my original semi-cured gel nail strip designs were selected and worn by runway models, bringing everyday nail products into the world of high fashion and marking a significant milestone for the brand.</p>
+    <script>
+      const frame = window.frameElement;
+      const paragraph = document.querySelector('p');
+      if (frame && 'ResizeObserver' in window) {
+        document.documentElement.style.overflow = 'hidden';
+        const fitParagraph = () => {
+          frame.style.height = paragraph.getBoundingClientRect().height + 'px';
+        };
+        new ResizeObserver(fitParagraph).observe(paragraph);
+        fitParagraph();
+      }
+    </script>
+  </body>
+</html>

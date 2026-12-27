@@ -37,7 +37,8 @@ export default function rehypeVideoPoster({ overwrite = true, log = true } = {})
       } else if (!('preload' in node.properties)) {
         node.properties.preload = 'metadata'
       }
-      if (!('controls' in node.properties)) node.properties.controls = true
+      if ('dataVideoSilent' in node.properties) delete node.properties.controls
+      else if (!('controls' in node.properties)) node.properties.controls = true
       if (!('playsinline' in node.properties)) node.properties.playsinline = true
     })
   }

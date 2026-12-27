@@ -1,0 +1,105 @@
+---
+interface Props {
+  storefront: {
+    tag?: string;
+    title?: string;
+    description?: string;
+    frame: string;
+    desktopImage?: string;
+    desktopAlt?: string;
+    mobileImage?: string;
+    mobileAlt?: string;
+  };
+  showCopy?: boolean;
+}
+
+const { storefront, showCopy = true } = Astro.props;
+---
+
+<div class="campaign-case-block">
+  <div class="storefront-viewer has-mobile campaign-storefront">
+    {showCopy && (
+      <div class="storefront-copy">
+        <div class="fe-tag">{storefront.tag}</div>
+        <div class="storefront-label">{storefront.title}</div>
+        {storefront.description && (
+          <p class="storefront-description">{storefront.description}</p>
+        )}
+      </div>
+    )}
+    <div
+      class="storefront-scroll-unit storefront-mac campaign-storefront-mac"
+      class:list={{ 'is-placeholder': !storefront.desktopImage }}
+    >
+      <div class="storefront-device">
+        <div
+          class="storefront-screen storefront-scroll-screen campaign-device-screen"
+          tabindex="0"
+          aria-label="Kijibae desktop storefront preview"
+        >
+          {storefront.desktopImage ? (
+            <img src={storefront.desktopImage} alt={storefront.desktopAlt || 'Kijibae desktop storefront'} loading="lazy" draggable="false" />
+          ) : (
+            <div class="campaign-placeholder"><span>Desktop storefront</span></div>
+          )}
+        </div>
+        <img
+          class="storefront-frame"
+          src={storefront.frame}
+          alt=""
+          loading="lazy"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="storefront-rail">
+        <button
+          class="storefront-rail-knob"
+          type="button"
+          role="scrollbar"
+          aria-label="Scroll desktop storefront preview"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 5 5 2l3 3M2 13l3 3 3-3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div
+      class="storefront-scroll-unit storefront-phone-wrap campaign-storefront-phone"
+      class:list={{ 'is-placeholder': !storefront.mobileImage }}
+    >
+      <div class="storefront-phone">
+        <div
+          class="storefront-phone-screen storefront-scroll-screen campaign-device-screen"
+          tabindex="0"
+          aria-label="Kijibae mobile storefront preview"
+        >
+          {storefront.mobileImage ? (
+            <img src={storefront.mobileImage} alt={storefront.mobileAlt || 'Kijibae mobile storefront'} loading="lazy" draggable="false" />
+          ) : (
+            <div class="campaign-placeholder"><span>Mobile storefront</span></div>
+          )}
+        </div>
+        <span class="storefront-dynamic-island" aria-hidden="true"></span>
+      </div>
+      <div class="storefront-rail">
+        <button
+          class="storefront-rail-knob"
+          type="button"
+          role="scrollbar"
+          aria-label="Scroll mobile storefront preview"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 5 5 2l3 3M2 13l3 3 3-3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

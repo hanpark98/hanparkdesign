@@ -363,6 +363,12 @@ const menuCategories = [...menuCategoryOrder.filter(c => menuRawCategories.inclu
           video.muted = true;
           video.loop = true;
           video.autoplay = !prefersReducedMotion && !video.hasAttribute('data-defer-video');
+
+          if (video.hasAttribute('data-video-silent')) {
+            if (!prefersReducedMotion || video.dataset.poster) managedVideos.push(video);
+            return;
+          }
+
           video.classList.add('autoplay-video');
           video.setAttribute('tabindex', '0');
           video.setAttribute('role', 'button');

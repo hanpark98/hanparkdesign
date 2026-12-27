@@ -2,12 +2,21 @@
 title: "Kijibae"
 slug: kijibae
 format: wide
-description: "Performance Creative & Branding"
+description: "Brand Design & E-Commerce Creative"
 image: "/images/posts/260326 Kijibae/thumb3.webp"
+thumbnail: "/images/posts/260326 Kijibae/thumb4-2.webp"
+cardBadge: "NYFW SS26"
+headerBadge: "Featured at NYFW SS26"
 category: ["Branding", "Marketing", "Packaging", "Motion"]
-date: "2024-07-07"
+date: "2025-12-31"
+launchDate: "2024-07-07"
 bodySectionTitle: "Brand Identity & Packaging"
 bodyAfterBestCampaign: true
+hideMarkdownBody: true
+additionalBodySections:
+  - kijibae-packaging
+  - kijibae-product-design
+  - kijibae-runway-debut
 introAfterRole: true
 bestCampaign:
   title: "Best-Performing Campaign"
@@ -111,6 +120,7 @@ role:
   scope:
     - "Brand Identity & Visual System"
     - "Packaging Design"
+    - "Product Design for 200+ Nail Strip Styles"
     - "Campaign Key Visuals"
     - "Email & Storefront Creative"
 intro: |
@@ -123,6 +133,9 @@ intro: |
   I developed a flexible visual system that carried Kijibae’s expressive personality across brand identity, packaging, campaign key visuals, email, and storefront creative. Bold typography, playful imagery, and a direct promotional voice helped the brand remain recognizable while giving individual product launches and seasonal moments their own character.
 
   For Kijibae’s 2nd Birthday Bash, that system connected a giveaway-led social campaign with a five-email weekday cadence and a coordinated storefront takeover. Keeping the offer and visual language consistent from discovery through purchase contributed to a 123% increase in weekly revenue, with email accounting for 28% of weekly revenue on a last-click basis.
+
+  ### KIJIBAE at New York Fashion Week
+  <iframe class="project-intro-embed" src="/embeds/kijibae-nyfw.html" title="KIJIBAE NYFW project description" height="180"></iframe>
 ---
 
 

@@ -38,6 +38,27 @@
   }
 }
 
+.fe-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border: 1px solid #ead46c;
+  border-radius: var(--radius-pill);
+  background: #fff4bd;
+  color: #6f5900;
+  font-size: 0.68rem;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  box-shadow: 0 3px 8px rgba(111, 89, 0, 0.12);
+}
+
+.fe-badge::before {
+  content: "★";
+  font-size: 0.65rem;
+}
+
 /* === 뷰포트/스크롤 기본값 보수 === */
 html, body{
   height: 100%;
@@ -625,6 +646,172 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   border-radius: var(--radius-media);
 }
 
+.kijibae-color-palette {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 1.2vw, var(--layout-media-gap));
+}
+
+.kijibae-color-swatch {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+}
+
+.kijibae-color-swatch::before {
+  content: '';
+  display: block;
+  flex: none;
+  aspect-ratio: 1.8;
+  background: var(--swatch-color);
+}
+
+.kijibae-color-details {
+  flex: 1;
+  padding: clamp(4px, 1vw, 12px);
+}
+
+.kijibae-color-details > strong,
+.kijibae-color-details > span {
+  display: block;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.kijibae-color-details > strong {
+  font-size: clamp(0.5625rem, 2.75vw, 0.875rem);
+}
+
+.kijibae-color-details > span,
+.kijibae-color-details > dl {
+  color: #565656;
+  font-size: clamp(0.5rem, 2.1vw, 0.75rem);
+}
+
+.kijibae-color-details > dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px var(--text-space-xs);
+  margin: var(--text-space-xs) 0 0 !important;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.kijibae-color-details :is(dt, dd) {
+  margin: 0 !important;
+}
+
+.kijibae-layout-comparison {
+  display: grid;
+  gap: var(--layout-subsection-gap);
+}
+
+.kijibae-layout-option > h3 {
+  margin: 0 0 var(--text-space-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.kijibae-product-demo-a {
+  display: grid;
+  gap: var(--layout-media-gap);
+}
+
+.kijibae-product-demo-a > .kijibae-nail-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 16fr) minmax(0, 16fr) minmax(0, 9fr);
+  gap: var(--layout-card-padding);
+}
+
+.kijibae-product-demo-a .kijibae-app-guide {
+  padding-block: var(--text-space-sm);
+}
+
+.kijibae-product-demo,
+.kijibae-product-demo-c {
+  --layout-media-gap: clamp(6px, 1.3vw, var(--layout-section-gap));
+  display: grid;
+  gap: var(--layout-media-gap);
+}
+
+.kijibae-product-demo {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+}
+
+.kijibae-product-demo-c {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 8fr) minmax(0, 3fr);
+}
+
+.kijibae-product-video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  align-self: stretch;
+}
+
+.kijibae-product-video > video {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+}
+
+.kijibae-product-guides {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-media-gap);
+}
+
+.kijibae-product-demo .kijibae-app-guide {
+  flex: 1;
+  align-items: center;
+}
+
+.kijibae-app-guide > .img-col > img {
+  align-self: center;
+  width: 60% !important;
+  height: auto !important;
+}
+
+.kijibae-product-demo .kijibae-app-guide > .img-col > img {
+  width: 90% !important;
+}
+
+.kijibae-product-nail-stack,
+.kijibae-product-app-stack {
+  display: grid;
+  gap: var(--layout-media-gap);
+}
+
+.kijibae-product-nail-stack {
+  align-content: start;
+}
+
+.kijibae-product-app-stack {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.kijibae-product-app-stack img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+
+.kijibae-product-demo .kijibae-app-guide img,
+.kijibae-product-app-stack img {
+  scale: 0.8;
+}
+
+.kijibae-making-of .my-carousel-item {
+  height: var(--carousel-height);
+  aspect-ratio: var(--slide-ratio, 3 / 4);
+}
+
+.kijibae-making-of .my-carousel-img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
 .kijibae-flat-alternate {
   overflow: hidden;
 }
@@ -649,6 +836,33 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   100% {
     opacity: 0;
   }
+}
+
+.kijibae-packaging-box {
+  overflow: hidden;
+  border-radius: var(--radius-media);
+}
+
+.kijibae-packaging-slides {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kijibae-packaging-slides > img {
+  flex: 0 0 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kijibae-packaging-slides {
+    animation: kijibae-packaging-swap calc(var(--slide-count, 2) * 1.5s)
+      steps(var(--slide-count, 2), end) infinite;
+  }
+}
+
+@keyframes kijibae-packaging-swap {
+  to { transform: translateY(calc(var(--slide-count, 2) * -100%)); }
 }
 
 /* 캐러셀 재설정 */
@@ -1087,6 +1301,168 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   font-weight: 400 !important;
   line-height: 1.55 !important;
   letter-spacing: -0.01em !important;
+}
+
+@font-face {
+  font-family: 'Junicode';
+  src: url('/fonts/JunicodeVF-Italic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('/fonts/RobotoCondensed-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.kijibae-typeface-junicode > p {
+  font-family: 'Junicode', Georgia, serif;
+  font-weight: 400;
+  font-stretch: 75%;
+  font-style: italic;
+}
+
+.kijibae-typeface-roboto > p {
+  font-family: 'Roboto Condensed', sans-serif;
+}
+
+.kijibae-typeface-roboto > .kijibae-typeface-copy-mobile,
+.kijibae-nyfw-design > .kijibae-nyfw-fish-still {
+  display: none;
+}
+
+.kijibae-nyfw-grid {
+  display: grid;
+  grid-template-columns: var(--nyfw-desktop-columns);
+  align-items: start;
+}
+
+.kijibae-nyfw-design-video {
+  aspect-ratio: 9 / 16;
+}
+
+.kijibae-nyfw-fish-photo {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .kijibae-color-details {
+    padding: 4px clamp(2px, 0.75vw, 5px);
+  }
+
+  .kijibae-color-details > strong {
+    font-size: clamp(0.4375rem, 2.35vw, 0.6875rem);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .kijibae-color-details > dl,
+  .kijibae-color-details > .kijibae-color-reference,
+  .kijibae-pantone-prefix {
+    display: none;
+  }
+
+  .muguhada-typeface-grid.kijibae-typeface-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kijibae-typeface-grid > article {
+    min-height: 0;
+    padding: clamp(8px, 2.5vw, 14px);
+    gap: 12px;
+  }
+
+  .kijibae-typeface-grid > article > div {
+    display: grid;
+    gap: 4px;
+  }
+
+  .kijibae-typeface-grid :is(strong, span, small) {
+    font-size: clamp(0.625rem, 2.5vw, 0.8125rem);
+  }
+
+  .kijibae-typeface-junicode > p {
+    font-size: clamp(1rem, 4.5vw, 1.25rem) !important;
+  }
+
+  .kijibae-typeface-grid .kijibae-typeface-roboto > p {
+    font-size: clamp(0.6875rem, 2.9vw, 0.875rem) !important;
+    line-height: 1.35 !important;
+  }
+
+  .kijibae-typeface-roboto > .kijibae-typeface-copy-desktop {
+    display: none;
+  }
+
+  .kijibae-typeface-roboto > .kijibae-typeface-copy-mobile {
+    display: block;
+  }
+
+  .kijibae-product-demo,
+  .kijibae-product-packaging > .img-row:first-child,
+  .kijibae-nyfw-videos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kijibae-product-demo > .kijibae-product-video {
+    aspect-ratio: 3 / 4;
+  }
+
+  .kijibae-product-demo .kijibae-app-guide {
+    order: 1;
+  }
+
+  .kijibae-product-packaging > .img-row {
+    display: grid;
+  }
+
+  .kijibae-product-packaging > .img-row:last-child,
+  .kijibae-nyfw-design {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kijibae-nyfw-grid > .img-col > video {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+  }
+
+  .kijibae-nyfw-banner {
+    aspect-ratio: 1;
+  }
+
+  .kijibae-nyfw-videos {
+    --nyfw-lead-video-ratio: 3 / 4;
+  }
+
+  .kijibae-nyfw-design-video {
+    grid-column: 1 / -1;
+    aspect-ratio: 1;
+  }
+
+  .kijibae-nyfw-design > img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  .kijibae-nyfw-fish-closeup {
+    display: none;
+  }
+
+  .kijibae-nyfw-design > .kijibae-nyfw-fish-still {
+    display: block;
+  }
+
+  .kijibae-making-of,
+  .kijibae-making-of .my-carousel-scroll {
+    min-height: 0;
+  }
 }
 
 .muguhada-color-grid {

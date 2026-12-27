@@ -19,7 +19,10 @@ const roots = [
 
 for (const base of roots) {
   try {
-    const files = await fg('**/*.{mp4,mov,MOV}', { cwd: base })
+    const files = await fg('**/*.{mp4,mov,MOV}', {
+      cwd: base,
+      ignore: ['posts/260326 Kijibae/orig/{archive,nyfw/archive}/**'],
+    })
     await Promise.all(files.map(async rel => {
       const abs = path.join(base, rel)
       if (findWebpPoster(abs)) return

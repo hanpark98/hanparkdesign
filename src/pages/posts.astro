@@ -15,10 +15,10 @@ const allPosts = getValidatedProjects(Object.fromEntries(postFiles)).map(({ slug
 
 // Highlights 고정 순서. 새 포스트는 lead와 tail 사이에 날짜순으로 자동 배치된다.
 const highlightLeadSlugs = [
-  'zara-larsson',
-  'bazzaalbox',
-  'mediheal',
   'kijibae',
+  'bazzaalbox',
+  'zara-larsson',
+  'mediheal',
   'relics',
 ];
 const highlightTailSlugs = [
@@ -92,12 +92,13 @@ const posts = [...chronologicalPosts].sort((a, b) =>
            data-highlight-order={highlightOrder.get(p.slug)}
            style={!highlightOrder.has(p.slug) ? 'display: none' : undefined}>
           <div class="w-full aspect-square overflow-hidden">
-            <img src={p.image} alt={p.title}
+            <img src={p.thumbnail ?? p.image} alt={p.title}
                  style={p.thumbnailPosition ? `object-position: ${p.thumbnailPosition}` : undefined}
                  class="tilt-card-thumb w-full h-full object-cover"/>
           </div>
           <div class="post-card-content">
             {p.date && <div class="post-card-date">{formatUsDate(p.date)}</div>}
+            {p.cardBadge && <span class="fe-badge post-card-badge">{p.cardBadge}</span>}
             <h3 class="post-card-title">{p.title}</h3>
             <p class="post-card-desc">{p.description}</p>
           </div>
@@ -112,9 +113,13 @@ const posts = [...chronologicalPosts].sort((a, b) =>
   const projectCards = Array.from(document.querySelectorAll('.post-card[data-category]'));
   const postsWrapper = document.getElementById('posts-wrapper');
   const categoryPlacements = new Map([
-    ['Marketing', { slug: 'bazzaalbox', index: 0 }],
-    ['Packaging', { slug: 'vt-cosmetics', index: 1 }],
-    ['Events', { slug: 'vt-cosmetics', index: 0 }],
+    ['Branding', [{ slug: 'kijibae', index: 0 }]],
+    ['Marketing', [{ slug: 'bazzaalbox', index: 0 }]],
+    ['Packaging', [
+      { slug: 'kijibae', index: 0 },
+      { slug: 'vt-cosmetics', index: 1 },
+    ]],
+    ['Events', [{ slug: 'vt-cosmetics', index: 0 }]],
   ]);
 
   const dateValue = (card) => Date.parse(card.dataset.date || '') || 0;
@@ -141,8 +146,7 @@ const posts = [...chronologicalPosts].sort((a, b) =>
     });
     visibleCards.sort((a, b) => dateValue(b) - dateValue(a));
 
-    const placement = categoryPlacements.get(category);
-    if (placement) {
+    for (const placement of categoryPlacements.get(category) ?? []) {
       const index = visibleCards.findIndex(card => card.dataset.slug === placement.slug);
       if (index >= 0) {
         const [card] = visibleCards.splice(index, 1);
@@ -248,6 +252,20 @@ const posts = [...chronologicalPosts].sort((a, b) =>
 
     .post-card-content { padding: var(--layout-compact-padding); }
     .post-card-date { font-size: .8rem; color: #A0A0A0; margin-bottom: var(--text-space-xs); }
+    .post-card-content:has(> .post-card-badge) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      column-gap: var(--text-space-xs);
+    }
+    .post-card-content:has(> .post-card-badge) > :is(.post-card-title, .post-card-desc) {
+      grid-column: 1 / -1;
+    }
+    .post-card-badge {
+      grid-area: 1 / 2;
+      justify-self: end;
+      margin-bottom: var(--text-space-xs);
+    }
     .post-card-title { font-size: 1.3rem; font-weight: 800; margin: 0 0 var(--text-space-xs) !important; }
     .post-card-desc {
       font-size: 1rem !important;

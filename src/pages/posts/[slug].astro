@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import ProjectRecommendations from '../../components/ProjectRecommendations.astro';
 import ProjectRoleCard from '../../components/ProjectRoleCard.astro';
 import ProjectIntro from '../../components/ProjectIntro.astro';
+import CampaignStorefront from '../../components/CampaignStorefront.astro';
 import { personId, siteData } from '../../data/site';
 import { marked } from 'marked'; 
 import { readdir } from 'node:fs/promises';
@@ -26,6 +27,10 @@ const { default: Content, frontmatter } = await import(`../../content/posts/${so
 const isWide = frontmatter.format === 'wide';
 const introHtml = frontmatter.intro ? await marked.parse(frontmatter.intro) : null;
 const campaignResults = frontmatter.campaignResults ?? [];
+const additionalBodySectionSlugs = frontmatter.additionalBodySections ?? [frontmatter.additionalBodySection].filter(Boolean);
+const additionalBodySections = isWide
+  ? await Promise.all(additionalBodySectionSlugs.map(slug => import(`../../content/project-sections/${slug}.md`)))
+  : [];
 const projectRecommendations = getBalancedProjectRecommendations(projects).get(frontmatter.slug) || {
   related: null,
   discovery: null,
@@ -272,9 +277,28 @@ const projectSchema = {
               {frontmatter.date && frontmatter.category && <span class="sm:mx-2" aria-hidden="true">&nbsp;&middot;&nbsp;</span>}
               <span>{Array.isArray(frontmatter.category) ? frontmatter.category.join(' · ') : frontmatter.category}</span>
             </div>
-            <h1 class="project-header-title text-3xl! sm:text-4xl! font-bold">{frontmatter.title}</h1>
+            <div class="project-header-title-row">
+              <h1 class="project-header-title text-3xl! sm:text-4xl! font-bold">{frontmatter.title}</h1>
+              {frontmatter.headerBadge && <span class="fe-badge project-header-badge">{frontmatter.headerBadge}</span>}
+            </div>
             {frontmatter.description && <p class="project-header-description text-gray-600 text-xl">{frontmatter.description}</p>}
           </div>
+
+          {additionalBodySections.map(({ default: AdditionalBody, frontmatter: { title, storefront } }) => (
+            <div class="bg-white mb-4 card-shell section-card content-card load-fade">
+              {title && (
+                <div class="stat-eyebrow post-section-heading">
+                  <span class="title">{title}</span>
+                </div>
+              )}
+              <div class="post-content">
+                <AdditionalBody />
+              </div>
+              {storefront && (
+                <CampaignStorefront storefront={storefront} showCopy={false} />
+              )}
+            </div>
+          ))}
 
           {/* Revenue 차트 + statSections[0](Team Result)를 한 카드로 통합 — 차트가 먼저, 세부 스탯이 그 아래 */}
           {frontmatter.statSections?.[0] && (
@@ -692,91 +716,7 @@ const projectSchema = {
                 </div>
 
                 {frontmatter.bestCampaign.storefront && (
-                  <div class="campaign-case-block">
-                  <div class="storefront-viewer has-mobile campaign-storefront">
-                    <div class="storefront-copy">
-                      <div class="fe-tag">{frontmatter.bestCampaign.storefront.tag}</div>
-                      <div class="storefront-label">{frontmatter.bestCampaign.storefront.title}</div>
-                      {frontmatter.bestCampaign.storefront.description && (
-                        <p class="storefront-description">{frontmatter.bestCampaign.storefront.description}</p>
-                      )}
-                    </div>
-                    <div
-                      class="storefront-scroll-unit storefront-mac campaign-storefront-mac"
-                      class:list={{ 'is-placeholder': !frontmatter.bestCampaign.storefront.desktopImage }}
-                    >
-                      <div class="storefront-device">
-                        <div
-                          class="storefront-screen storefront-scroll-screen campaign-device-screen"
-                          tabindex="0"
-                          aria-label="Kijibae desktop storefront preview"
-                        >
-                          {frontmatter.bestCampaign.storefront.desktopImage ? (
-                            <img src={frontmatter.bestCampaign.storefront.desktopImage} alt={frontmatter.bestCampaign.storefront.desktopAlt || 'Kijibae desktop storefront'} loading="lazy" draggable="false" />
-                          ) : (
-                            <div class="campaign-placeholder"><span>Desktop storefront</span></div>
-                          )}
-                        </div>
-                        <img
-                          class="storefront-frame"
-                          src={frontmatter.bestCampaign.storefront.frame}
-                          alt=""
-                          loading="lazy"
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <div class="storefront-rail">
-                        <button
-                          class="storefront-rail-knob"
-                          type="button"
-                          role="scrollbar"
-                          aria-label="Scroll desktop storefront preview"
-                          aria-valuemin="0"
-                          aria-valuemax="100"
-                          aria-valuenow="0"
-                        >
-                          <svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 5 5 2l3 3M2 13l3 3 3-3" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                    <div
-                      class="storefront-scroll-unit storefront-phone-wrap campaign-storefront-phone"
-                      class:list={{ 'is-placeholder': !frontmatter.bestCampaign.storefront.mobileImage }}
-                    >
-                      <div class="storefront-phone">
-                        <div
-                          class="storefront-phone-screen storefront-scroll-screen campaign-device-screen"
-                          tabindex="0"
-                          aria-label="Kijibae mobile storefront preview"
-                        >
-                          {frontmatter.bestCampaign.storefront.mobileImage ? (
-                            <img src={frontmatter.bestCampaign.storefront.mobileImage} alt={frontmatter.bestCampaign.storefront.mobileAlt || 'Kijibae mobile storefront'} loading="lazy" draggable="false" />
-                          ) : (
-                            <div class="campaign-placeholder"><span>Mobile storefront</span></div>
-                          )}
-                        </div>
-                        <span class="storefront-dynamic-island" aria-hidden="true"></span>
-                      </div>
-                      <div class="storefront-rail">
-                        <button
-                          class="storefront-rail-knob"
-                          type="button"
-                          role="scrollbar"
-                          aria-label="Scroll mobile storefront preview"
-                          aria-valuemin="0"
-                          aria-valuemax="100"
-                          aria-valuenow="0"
-                        >
-                          <svg viewBox="0 0 10 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 5 5 2l3 3M2 13l3 3 3-3" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  </div>
+                  <CampaignStorefront storefront={frontmatter.bestCampaign.storefront} />
                 )}
 
                 {frontmatter.bestCampaign.emails && (
@@ -1028,6 +968,15 @@ const projectSchema = {
       margin: 0 !important;
       line-height: 1.08 !important;
     }
+    .project-header-title-row:has(> .project-header-badge) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--text-space-sm) var(--text-space-lg);
+    }
+    .project-header-title-row > .project-header-badge {
+      margin: 0;
+    }
     .project-header-description {
       margin: 6px 0 0 !important;
       line-height: 1.4 !important;
@@ -1071,7 +1020,7 @@ const projectSchema = {
       border: 2px solid var(--intro-accent);
       border-radius: var(--radius-pill);
     }
-    .project-intro-section .project-intro-copy > p {
+    .project-intro-section .project-intro-copy > :is(p, .project-intro-embed) {
       max-width: 88ch;
       margin: 0 0 var(--text-space-md) !important;
       color: #374151;
@@ -1082,8 +1031,13 @@ const projectSchema = {
     .project-intro-section .project-intro-copy > p:has(+ h3) {
       margin-bottom: 0 !important;
     }
-    .project-intro-section .project-intro-copy > p:last-child {
+    .project-intro-section .project-intro-copy > :is(p, .project-intro-embed):last-child {
       margin-bottom: 0 !important;
+    }
+    .project-intro-section .project-intro-copy > .project-intro-embed {
+      display: block;
+      width: 100%;
+      border: 0;
     }
     @media (min-width: 1536px) {
       .project-page-nav {
@@ -1785,6 +1739,20 @@ const projectSchema = {
       line-height: 1.65 !important;
       color: #6b7684;
     }
+    .storefront-viewer,
+    .kijibae-media-panel,
+    .kijibae-color-details {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255,255,255,0.9), rgba(255,255,255,0) 42%),
+        #f3f4f6;
+    }
+    .storefront-viewer,
+    .kijibae-media-panel {
+      border-radius: var(--radius-panel);
+    }
+    .kijibae-media-panel {
+      padding: var(--layout-card-padding);
+    }
     .storefront-viewer {
       --storefront-pad-x: var(--layout-panel-padding-x);
       --storefront-copy-inset: var(--layout-panel-padding-x);
@@ -1795,10 +1763,6 @@ const projectSchema = {
       column-gap: 3.5%;
       row-gap: 28px;
       padding: var(--layout-card-padding) var(--layout-panel-padding-x) 3.5%;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(255,255,255,0.9), rgba(255,255,255,0) 42%),
-        #f3f4f6;
-      border-radius: var(--radius-panel);
       overflow: hidden;
     }
     .storefront-viewer:not(.has-mobile) { grid-template-columns: 1fr; }
@@ -2080,23 +2044,7 @@ const projectSchema = {
       color: #111; font-variant-numeric: tabular-nums;
     }
     .fe-hero.is-muted { color: #b0b6bd; }
-    .fe-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 8px;
-      padding: 5px 9px;
-      border: 1px solid #ead46c;
-      border-radius: var(--radius-pill);
-      background: #fff4bd;
-      color: #6f5900;
-      font-size: 0.68rem;
-      font-weight: 750;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      box-shadow: 0 3px 8px rgba(111, 89, 0, 0.12);
-    }
-    .fe-badge::before { content: "★"; font-size: 0.65rem; }
+    .fe-badge { margin-top: 8px; }
     .fe-badge-second-line::before { content: " "; }
     .fe-cap-sub { font-size: 0.8rem; font-weight: 500; color: #8a8a8a; margin-top: 4px; font-variant-numeric: tabular-nums; }
     /* 그룹 본문(기존 How I Work 내러티브) — tactic-body 위계 그대로 재사용 */
