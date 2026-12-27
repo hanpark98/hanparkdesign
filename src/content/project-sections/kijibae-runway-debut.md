@@ -70,7 +70,7 @@ title: "KIJIBAE | NYFW SS26"
       playsinline
       muted></video>
   </div>
-  <div class="img-col kijibae-nyfw-fish-closeup" style="aspect-ratio: 3 / 4;">
+  <div class="img-col kijibae-nyfw-fish-closeup">
     <video
       class="my-carousel-img"
       src="/images/posts/260326 Kijibae/orig/nyfw/fish-silent.mp4"
@@ -82,7 +82,6 @@ title: "KIJIBAE | NYFW SS26"
       muted></video>
   </div>
   <img src="/images/posts/260326 Kijibae/orig/nyfw/fish3.webp" class="kijibae-nyfw-fish-photo" alt="Kijibae Fish at NYFW" width="1322" height="1322" loading="lazy" decoding="async" />
-  <img src="/images/posts/260326 Kijibae/orig/nyfw/fish1.webp" class="kijibae-nyfw-fish-still" alt="Kijibae Fish at NYFW, alternate view" width="2000" height="2500" loading="lazy" decoding="async" />
 </div>
 
 <div class="img-row kijibae-nyfw-grid kijibae-nyfw-design" style="--nyfw-desktop-columns: minmax(0, 27fr) minmax(0, 32fr) minmax(0, 32fr);">

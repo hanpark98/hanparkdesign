@@ -123,16 +123,26 @@ role:
     - "Product Design for 200+ Nail Strip Styles"
     - "Campaign Key Visuals"
     - "Email & Storefront Creative"
+    - "Print & Production Oversight"
 intro: |
-  ### Brand Background
-  기지배 / Ki·ji·bae / (noun) / Korean
+  ### Ki·ji·bae / (noun) / Korean: 기지배
 
-  Originally used as a derogatory term, “Kijibae” was reclaimed as the name of a bold, self-assured community—friends who take the lead and are not afraid to show their thorns. The brand brings Korea’s semi-cured gel nail strips to the United States, offering a salon-quality finish that can be applied at home.
+  In Korea, Kijibae is cheeky slang for "girl" or "baddie." It’s that friend who is bold, a little bossy, and always has her life together. We reclaimed the word to represent our community.
 
-  ### Creative Direction
-  I developed a flexible visual system that carried Kijibae’s expressive personality across brand identity, packaging, campaign key visuals, email, and storefront creative. Bold typography, playful imagery, and a direct promotional voice helped the brand remain recognizable while giving individual product launches and seasonal moments their own character.
+  ### Brand Identity
+  KIJIBAE was developed as a fashion-forward DIY nail brand for Gen Z women in the U.S., embracing expressive colors and statement-making patterns to encourage confidence and individuality.
 
-  For Kijibae’s 2nd Birthday Bash, that system connected a giveaway-led social campaign with a five-email weekday cadence and a coordinated storefront takeover. Keeping the offer and visual language consistent from discovery through purchase contributed to a 123% increase in weekly revenue, with email accounting for 28% of weekly revenue on a last-click basis.
+  As the lead designer from the brand’s inception, I developed a visual identity inspired by the materiality of its signature semi-cured gel nail strips. Made from real gel polish and pre-cured to 60%, the strips remain soft and flexible before final curing. This characteristic informed the liquid-like forms of the wordmark and graphic elements, creating a visual connection between the product and the brand.
+
+  ### Product Design
+  Drawing from fashion aesthetics such as Soft Girl, Emocore, Y2K, and Coquette, I developed over 200 nail designs that complemented emerging fashion trends and served as extensions of personal style.
+
+  To maintain consistency across an expanding product portfolio, I organized the nail designs into five categories: Design, Solid, Gradient, French, and Chrome. A standardized packaging and visual system maintained brand consistency across product launches while allowing each collection to express its own character.
+
+  ### Campaign Creative Direction
+  I developed a cohesive visual approach across campaign key visuals, social media, email marketing, and storefront creative. Each campaign maintained KIJIBAE’s expressive brand personality while adapting its visual language to individual product launches, seasonal promotions, and marketing objectives.
+
+  For KIJIBAE’s 2nd Birthday Bash, I translated the campaign concept into a coordinated visual experience across a giveaway-led social campaign, a five-email series, and a storefront takeover. This integrated approach contributed to a 123% increase in weekly revenue, with email accounting for 28% of weekly revenue on a last-click basis.
 
   ### KIJIBAE at New York Fashion Week
   <iframe class="project-intro-embed" src="/embeds/kijibae-nyfw.html" title="KIJIBAE NYFW project description" height="180"></iframe>

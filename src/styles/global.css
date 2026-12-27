@@ -854,9 +854,13 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   flex: 0 0 100%;
 }
 
+.kijibae-product-packaging {
+  --slide-interval: 2s;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .kijibae-packaging-slides {
-    animation: kijibae-packaging-swap calc(var(--slide-count, 2) * 1.5s)
+    animation: kijibae-packaging-swap calc(var(--slide-count, 2) * var(--slide-interval, 1.5s))
       steps(var(--slide-count, 2), end) infinite;
   }
 }
@@ -1331,8 +1335,7 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   font-family: 'Roboto Condensed', sans-serif;
 }
 
-.kijibae-typeface-roboto > .kijibae-typeface-copy-mobile,
-.kijibae-nyfw-design > .kijibae-nyfw-fish-still {
+.kijibae-typeface-roboto > .kijibae-typeface-copy-mobile {
   display: none;
 }
 
@@ -1344,6 +1347,10 @@ video::-webkit-media-controls-enclosure { display: none !important; }
 
 .kijibae-nyfw-design-video {
   aspect-ratio: 9 / 16;
+}
+
+.kijibae-nyfw-fish-closeup {
+  aspect-ratio: 3 / 4;
 }
 
 .kijibae-nyfw-fish-photo {
@@ -1456,11 +1463,8 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   }
 
   .kijibae-nyfw-fish-closeup {
-    display: none;
-  }
-
-  .kijibae-nyfw-design > .kijibae-nyfw-fish-still {
-    display: block;
+    width: 100%;
+    aspect-ratio: 1;
   }
 
   .kijibae-making-of,

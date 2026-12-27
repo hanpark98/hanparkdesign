@@ -6,7 +6,7 @@ title: "Product Design"
   <img src="/images/posts/260326 Kijibae/orig/product/kjb_title-pc-orig.webp" alt="Kijibae original packaging collection" width="5742" height="2871" loading="lazy" decoding="async" />
 </div>
 
-<div class="my-carousel marquee-mode" style="--marquee-gap: -10px; --ch-pc: 360px; --ch-mo: 48vw;">
+<div class="my-carousel marquee-mode" data-touch-drag-scale="1.7" style="--marquee-gap: -10px; --ch-pc: 360px; --ch-mo: 48vw;">
   <div class="my-carousel-scroll marquee-track">
     <div class="my-carousel-item">
       <img src="/images/posts/260326 Kijibae/orig/product/stripmarquee copy.webp" class="my-carousel-img" alt="Kijibae nail strip designs" />
@@ -160,7 +160,7 @@ title: "Product Design"
   </section>
 </div>
 
-<div class="my-carousel marquee-mode" style="--marquee-gap: -10px;">
+<div class="my-carousel marquee-mode" data-touch-drag-scale="1.7" style="--marquee-gap: -10px;">
   <div class="my-carousel-scroll marquee-track">
     <div class="my-carousel-item">
       <img src="/images/posts/260326 Kijibae/kjb_marquee.webp" class="my-carousel-img" />

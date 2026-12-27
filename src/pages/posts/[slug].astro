@@ -2448,6 +2448,8 @@ const projectSchema = {
         let touchStartY = 0;
         let touchAxis = '';
         const touchThreshold = 10;
+        const dragScale = 1.5;
+        const touchDragScale = Number(marquee.getAttribute('data-touch-drag-scale')) || dragScale;
 
         const onDragStart = (clientX, gestureStartX = clientX) => {
           isDragging = true;
@@ -2456,10 +2458,10 @@ const projectSchema = {
           track.classList.add('is-dragging');
         };
 
-        const onDragMove = (clientX) => {
+        const onDragMove = (clientX, scale = dragScale) => {
           if (!isDragging) return;
           const diff = lastX - clientX;
-          targetScroll += diff * 1.5;
+          targetScroll += diff * scale;
           if (Math.abs(startX - clientX) > 5) didDrag = true;
           lastX = clientX;
         };
@@ -2512,7 +2514,7 @@ const projectSchema = {
 
           if (touchAxis === 'horizontal') {
             e.preventDefault();
-            onDragMove(touch.clientX);
+            onDragMove(touch.clientX, touchDragScale);
           }
         }, { passive: false });
 
