@@ -595,6 +595,10 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   pointer-events: none;
 }
 
+.img-col > .kijibae-logo4-animation {
+  filter: drop-shadow(0 3px 6px rgba(40, 12, 25, 0.4));
+}
+
 .logo-animation-mobile {
   display: none !important;
 }
@@ -852,6 +856,51 @@ video::-webkit-media-controls-enclosure { display: none !important; }
 
 .kijibae-packaging-slides > img {
   flex: 0 0 100%;
+}
+
+.kijibae-gel-polish {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+}
+
+.kijibae-gel-polish > .img-col {
+  width: 100%;
+  border-radius: var(--radius-media);
+}
+
+.kijibae-gel-polish-copy {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 3vw, var(--layout-panel-padding-x));
+}
+
+.kijibae-gel-polish-copy > p {
+  margin: 0 !important;
+  color: #111;
+  font-family: 'Junicode', Georgia, serif;
+  font-size: clamp(0.65rem, 3.3vw, 2.4rem) !important;
+  font-style: italic;
+  font-stretch: 75%;
+  line-height: 1.15 !important;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.kijibae-gel-polish-image {
+  align-self: start;
+  overflow: hidden;
+}
+
+.kijibae-gel-polish-image > img {
+  height: auto !important;
+  object-fit: contain;
+  scale: 0.8;
+}
+
+@media (max-width: 640px) {
+  .kijibae-gel-polish-image > img {
+    scale: 0.9;
+  }
 }
 
 .kijibae-product-packaging {

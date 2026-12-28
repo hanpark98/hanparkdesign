@@ -21,10 +21,20 @@ storefront:
 
 <div class="img-row keep-row">
   <div class="img-col ar-square">
-    <img src="/images/posts/260326 Kijibae/orig/branding/thumb-orig.webp" alt="Kijibae original packaging overview" width="2000" height="2000" loading="lazy" decoding="async" />
+    <img src="/images/posts/260326 Kijibae/orig/branding/logo4.webp" alt="KIJIBAE nail campaign portrait" width="2000" height="2000" decoding="async" />
+    <img src="/images/posts/260326 Kijibae/orig/branding/logo4ani.webp" class="logo-animation-overlay kijibae-logo4-animation" alt="Animated KIJIBAE wordmark" width="960" height="960" decoding="async" />
   </div>
   <div class="img-col ar-square">
-    <img src="/images/posts/260326 Kijibae/orig/branding/logo.webp" alt="Kijibae logo" width="2000" height="2000" loading="lazy" decoding="async" />
+    <img src="/images/posts/260326 Kijibae/orig/branding/logo2.webp" alt="KIJIBAE logo" width="702" height="702" decoding="async" />
+  </div>
+</div>
+
+<div class="img-row keep-row">
+  <div class="img-col ar-square">
+    <img src="/images/posts/260326 Kijibae/orig/branding/symbol1.webp" alt="KIJIBAE symbol design" width="2000" height="2000" loading="lazy" decoding="async" />
+  </div>
+  <div class="img-col ar-square">
+    <img src="/images/posts/260326 Kijibae/orig/branding/symbol2.webp" alt="KIJIBAE symbol application" width="2500" height="2500" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -94,7 +104,7 @@ storefront:
   </article>
   <article class="muguhada-typeface-card kijibae-typeface-roboto">
     <div><strong>Roboto Condensed</strong><span>Regular · 400</span></div>
-    <p class="kijibae-typeface-copy-desktop">KIJIBAE is a Korean-inspired nail brand founded in Los Angeles in 2022. Rooted in Korea’s DIY nail revolution, the brand offers bold, trend-driven semi-cured gel nail strips. Its mission is to make salon-quality manicures accessible at home.</p>
+    <p class="kijibae-typeface-copy-desktop">KIJIBAE is a Korean-inspired nail brand founded in Los Angeles in 2022. Rooted in Korea’s DIY nail revolution, the brand offers bold, trend-driven semi-cured gel nail strips.</p>
     <p class="kijibae-typeface-copy-mobile">KIJIBAE brings salon-quality manicures home with bold, Korean-inspired semi-cured gel nail strips.</p>
     <small>Body copy and information</small>
   </article>

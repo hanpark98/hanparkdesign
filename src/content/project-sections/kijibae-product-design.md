@@ -3,7 +3,7 @@ title: "Product Design"
 ---
 
 <div class="img-col ar-2-1">
-  <img src="/images/posts/260326 Kijibae/orig/product/kjb_title-pc-orig.webp" alt="Kijibae original packaging collection" width="5742" height="2871" loading="lazy" decoding="async" />
+  <img src="/images/posts/260326 Kijibae/orig/product/kjb_title-pc-orig.webp" alt="Kijibae original packaging collection" width="2500" height="1250" loading="lazy" decoding="async" />
 </div>
 
 <div class="my-carousel marquee-mode" data-touch-drag-scale="1.7" style="--marquee-gap: -10px; --ch-pc: 360px; --ch-mo: 48vw;">
@@ -14,6 +14,15 @@ title: "Product Design"
     <div class="my-carousel-item">
       <img src="/images/posts/260326 Kijibae/orig/product/stripmarquee copy.webp" class="my-carousel-img" alt="" />
     </div>
+  </div>
+</div>
+
+<div class="img-row keep-row kijibae-gel-polish" hidden>
+  <div class="img-col kijibae-gel-polish-copy">
+    <p>Made with<br />Real Gel Nail Polish</p>
+  </div>
+  <div class="img-col kijibae-gel-polish-image">
+    <img src="/images/posts/260326 Kijibae/strip3.webp" alt="Kijibae semi-cured gel nail strips" width="1703" height="958" loading="lazy" decoding="async" />
   </div>
 </div>
 

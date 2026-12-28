@@ -85,23 +85,23 @@ bestCampaign:
       - label: "Trending Audio"
         date: "Aug 25 · Mon"
         video: "/images/posts/260326 Kijibae/250825kst birthdaygiveaway.mp4"
-        poster: "/images/posts/260326 Kijibae/250825kst birthdaygiveaway.poster.jpg"
+        poster: "/images/posts/260326 Kijibae/250825kst birthdaygiveaway.poster.webp"
       - label: "Trend Participation"
         date: "Aug 26 · Tue"
         video: "/images/posts/260326 Kijibae/250826kst giveaway.mp4"
-        poster: "/images/posts/260326 Kijibae/250826kst giveaway.poster.jpg"
+        poster: "/images/posts/260326 Kijibae/250826kst giveaway.poster.webp"
       - label: "Trend Participation"
         date: "Aug 27 · Wed"
         video: "/images/posts/260326 Kijibae/250827kst giveaway.mp4"
-        poster: "/images/posts/260326 Kijibae/250827kst giveaway.poster.jpg"
+        poster: "/images/posts/260326 Kijibae/250827kst giveaway.poster.webp"
       - label: "Product Education + Offer"
         date: "Aug 28 · Thu"
         video: "/images/posts/260326 Kijibae/250828kst giveaway.mp4"
-        poster: "/images/posts/260326 Kijibae/250828kst giveaway.poster.jpg"
+        poster: "/images/posts/260326 Kijibae/250828kst giveaway.poster.webp"
       - label: "Campaign Messaging"
         date: "Aug 29 · Fri"
         video: "/images/posts/260326 Kijibae/250829kst giveaway.mp4"
-        poster: "/images/posts/260326 Kijibae/250829kst giveaway.poster.jpg"
+        poster: "/images/posts/260326 Kijibae/250829kst giveaway.poster.webp"
 role:
   team:
     - name: "Chloe"
@@ -132,12 +132,12 @@ intro: |
   ### Brand Identity
   KIJIBAE was developed as a fashion-forward DIY nail brand for Gen Z women in the U.S., embracing expressive colors and statement-making patterns to encourage confidence and individuality.
 
-  As the lead designer from the brand’s inception, I developed a visual identity inspired by the materiality of its signature semi-cured gel nail strips. Made from real gel polish and pre-cured to 60%, the strips remain soft and flexible before final curing. This characteristic informed the liquid-like forms of the wordmark and graphic elements, creating a visual connection between the product and the brand.
+  As lead designer during the brand’s development, I drew on the physical qualities of its signature semi-cured gel nail strips to develop the visual identity. Made from real gel nail polish and pre-cured to 60%, the strips remain soft and flexible before final curing. That flexibility inspired the liquid-like forms of the wordmark and other graphic elements.
 
   ### Product Design
   Drawing from fashion aesthetics such as Soft Girl, Emocore, Y2K, and Coquette, I developed over 200 nail designs that complemented emerging fashion trends and served as extensions of personal style.
 
-  To maintain consistency across an expanding product portfolio, I organized the nail designs into five categories: Design, Solid, Gradient, French, and Chrome. A standardized packaging and visual system maintained brand consistency across product launches while allowing each collection to express its own character.
+  As the product line grew, I organized the designs into five categories: Design, Solid, Gradient, French, and Chrome. A shared packaging and visual system gave each collection its own look while keeping it recognizable as KIJIBAE.
 
   ### Campaign Creative Direction
   I developed a cohesive visual approach across campaign key visuals, social media, email marketing, and storefront creative. Each campaign maintained KIJIBAE’s expressive brand personality while adapting its visual language to individual product launches, seasonal promotions, and marketing objectives.
