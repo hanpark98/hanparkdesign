@@ -181,20 +181,12 @@ title: "Product Design"
 </div>
 
 <div class="kijibae-media-panel kijibae-product-packaging" style="display: grid; gap: var(--layout-media-gap);">
-  <div class="img-row keep-row">
-    <div class="img-col ar-square kijibae-packaging-box">
-      <div class="kijibae-packaging-slides">
-        <img src="/images/posts/260326 Kijibae/orig/product/strip1.webp" alt="Kijibae nail strip packaging" loading="lazy" decoding="async" />
-        <img src="/images/posts/260326 Kijibae/orig/product/strip2.webp" alt="" loading="lazy" decoding="async" />
-      </div>
-    </div>
-    <div class="img-col ar-square kijibae-packaging-box">
-      <div class="kijibae-packaging-slides">
-        <img src="/images/posts/260326 Kijibae/orig/product/pouch0.webp" alt="Kijibae pouch packaging" loading="lazy" decoding="async" />
-        <img src="/images/posts/260326 Kijibae/orig/product/pouch1.webp" alt="" loading="lazy" decoding="async" />
-      </div>
-    </div>
+  <div class="img-row kijibae-packaging-pair">
+    <img src="/images/posts/260326 Kijibae/orig/product/strip2.webp" alt="Kijibae nail strip packaging" width="1920" height="1920" loading="lazy" decoding="async" />
+    <img src="/images/posts/260326 Kijibae/orig/product/strip3.webp" alt="Kijibae nail strips" width="3000" height="3000" loading="lazy" decoding="async" />
   </div>
+
+  <img src="/images/posts/260326 Kijibae/orig/product/all-new2.jpg" alt="Kijibae nail strip collection" width="2500" height="1250" loading="lazy" decoding="async" />
 
   <div class="img-row keep-row">
     <div class="img-col ar-square">

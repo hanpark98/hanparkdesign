@@ -903,8 +903,9 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   }
 }
 
-.kijibae-product-packaging {
-  --slide-interval: 2s;
+.kijibae-packaging-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1461,7 +1462,6 @@ video::-webkit-media-controls-enclosure { display: none !important; }
   }
 
   .kijibae-product-demo,
-  .kijibae-product-packaging > .img-row:first-child,
   .kijibae-nyfw-videos {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1474,15 +1474,11 @@ video::-webkit-media-controls-enclosure { display: none !important; }
     order: 1;
   }
 
-  .kijibae-product-packaging > .img-row {
+  .kijibae-product-packaging > .img-row.keep-row {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .kijibae-product-packaging > .img-row > .img-col {
-    width: 100%;
-  }
-
-  .kijibae-product-packaging > .img-row:last-child,
   .kijibae-nyfw-design {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
